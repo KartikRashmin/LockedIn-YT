@@ -111,11 +111,24 @@ instantRecsHideStyle.id = 'lockedin-instant-recs-hide';
 instantRecsHideStyle.textContent = '';
 (document.head || document.documentElement).appendChild(instantRecsHideStyle);
 
-// Protect video player from any CSS inheritance issues
+// Protect video player from accidental filter inheritance without overriding
+// YouTube's own visibility/error-screen hiding (e.g., mature content warnings).
 const videoProtectionStyle = document.createElement('style');
 videoProtectionStyle.id = 'lockedin-video-protection';
-videoProtectionStyle.textContent = `
-/* Ensure video player is never dimmed or filtered by our extension */
+videoProtectionStyle.textContent = '';
+(document.head || document.documentElement).appendChild(videoProtectionStyle);
+
+function setVideoProtection(enabled) {
+  const style = document.getElementById('lockedin-video-protection');
+  if (!style) return;
+
+  if (!enabled) {
+    style.textContent = '';
+    return;
+  }
+
+  style.textContent = `
+/* Ensure active video player is never filtered by our extension */
 #movie_player,
 .html5-video-player,
 #movie_player video,
@@ -123,12 +136,9 @@ videoProtectionStyle.textContent = `
 .html5-main-video,
 video.video-stream {
   filter: none !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  pointer-events: auto !important;
 }
 `;
-(document.head || document.documentElement).appendChild(videoProtectionStyle);
+}
 
 const navHideStyle = document.createElement('style');
 navHideStyle.id = 'lockedin-nav-hide';
@@ -540,10 +550,13 @@ function runAll() {
       stopTranscriptObserver();
       setInstantHiding(false, false, false); // Disable CSS hiding for homepage, search, and global
       setInstantRecsHiding(false, false, false); // Disable instant recs hiding
+      setVideoProtection(false);
       hideNativeAutoplayToggle(false);
       return;
     }
     
+    setVideoProtection(true);
+
     // Enable/disable instant CSS hiding based on hideShorts settings
     // Global takes precedence over individual settings
     setInstantHiding(currentSettings.hideShortsHomepage, currentSettings.hideShortsSearch, currentSettings.hideShortsGlobally);
@@ -640,6 +653,7 @@ function runAll() {
     const currentSettings = DEFAULT_SETTINGS;
     latestSyncedSettings = currentSettings;
     applyTabTitleVisibility();
+    setVideoProtection(DEFAULT_SETTINGS.extensionEnabled !== false);
     setInstantHiding(currentSettings.hideShortsHomepage, currentSettings.hideShortsSearch, currentSettings.hideShortsGlobally);
     observeGuideContainers();
     observeNavBarContainers();
@@ -711,6 +725,8 @@ function runAll() {
 function restoreAllElements() {
   // Restore all hidden elements when extension is disabled
   setInstantHiding(false, false, false); // Disable CSS hiding for homepage, search, and global
+  setInstantRecsHiding(false, false, false);
+  setVideoProtection(false);
   hideFeed(false);
   hideMostRelevantSubscriptions(false);
   hideSubscriptionsLiveStreams(false);
@@ -755,8 +771,11 @@ if (isExtensionContextValid()) {
     latestSyncedSettings = currentSettings;
     applyTabTitleVisibility();
     if (currentSettings.extensionEnabled) {
+      setVideoProtection(true);
       setInstantHiding(currentSettings.hideShortsHomepage, currentSettings.hideShortsSearch, currentSettings.hideShortsGlobally);
       setInstantRecsHiding(currentSettings.hideRecommended, currentSettings.hideSidebar, currentSettings.hideEndCards);
+    } else {
+      setVideoProtection(false);
     }
     updateGuideVisibility();
     updateNavBarVisibility();
@@ -764,6 +783,7 @@ if (isExtensionContextValid()) {
     // Use defaults if storage fails or context is invalidated
     latestSyncedSettings = { ...DEFAULT_SETTINGS };
     applyTabTitleVisibility();
+    setVideoProtection(DEFAULT_SETTINGS.extensionEnabled !== false);
     setInstantHiding(DEFAULT_SETTINGS.hideShortsHomepage, DEFAULT_SETTINGS.hideShortsSearch, DEFAULT_SETTINGS.hideShortsGlobally);
     setInstantRecsHiding(DEFAULT_SETTINGS.hideRecommended, DEFAULT_SETTINGS.hideSidebar, DEFAULT_SETTINGS.hideEndCards);
     updateGuideVisibility();
