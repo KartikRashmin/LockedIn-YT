@@ -1,3 +1,14 @@
+## [1.2.7] - 2026-12-06
+### Fixed
+- Fixed mature content and age-restriction warnings disappearing immediately before interaction because `#lockedin-video-protection` overrode YouTube's `#player-container` hiding for `#error-screen` (#50).
+- Scoped video player filter protection to apply only when LockedIn is enabled and clear cleanly when toggled off from the extension popup (#50).
+- Fixed "Hide YouTube Playables" being ignored on initial page load and hard refreshes when "Clean Homepage Feed" is off, and ensured toggling off restores Playables shelves cleanly (#48, #49).
+- Broadened Playables detection with zero-flicker CSS hiding to cover `/playables` URL variants and the `/gaming` page (#48, #49).
+
+### Credits
+- Thanks to [@Rikaisan](https://github.com/Rikaisan) for reporting and verifying the mature content warning fix in [#50](https://github.com/KartikRashmin/LockedIn-YT/issues/50).
+- Thanks to [@wiredmatt](https://github.com/wiredmatt) for reporting and fixing the Hide YouTube Playables initialization bug in [#48](https://github.com/KartikRashmin/LockedIn-YT/issues/48) and [#49](https://github.com/KartikRashmin/LockedIn-YT/pull/49).
+
 ## [1.2.6] - 2026-11-24
 ### Added
 - Added a new Miscellaneous group with a "Hide Tab Notification Count" toggle to strip unread notification badges from browser tab titles (e.g. `(3) YouTube` → `YouTube`) across all pages (#45, #46).
