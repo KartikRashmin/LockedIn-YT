@@ -1,3 +1,11 @@
+## [1.2.8] - 2026-12-22
+### Fixed
+- Fixed "Clean Sidebar" and its sub-toggles (Hide Subscriptions, Hide Explore & Trending, Hide More From YouTube) emptying the sidebar or doing nothing after YouTube's sidebar restructure (#53): guide entries are now hidden individually by href/group instead of whole sidebar sections, the merged guide section is never hidden as a whole, and visibility is re-derived after YouTube re-stamps guide contents so the toggles apply reliably after drawer toggles and page navigations.
+- Broadened "Hide Explore & Trending" to also hide Gaming, Live, Podcasts, Playables, and Memberships entries, which now live inside the More group in the current sidebar (#53).
+
+### Credits
+- Thanks to [@codedpalette](https://github.com/codedpalette) for reporting the Clean Sidebar bug (#53).
+
 ## [1.2.7] - 2026-12-06
 ### Fixed
 - Fixed mature content and age-restriction warnings disappearing immediately before interaction because `#lockedin-video-protection` overrode YouTube's `#player-container` hiding for `#error-screen` (#50).
