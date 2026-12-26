@@ -1,3 +1,10 @@
+## [1.2.9] - 2026-12-27
+### Fixed
+- Fixed "Hide 'Most Relevant'" on the Subscriptions page being ignored after YouTube changed the shelf markup (#56): the Most relevant section is now identified by its shelf title, with the previous structural detection kept as a fallback for unlisted locales (excluding Shorts shelves), so the toggle hides it reliably again.
+
+### Credits
+- Thanks to [@Brook1178](https://github.com/Brook1178) for reporting the issue (#56).
+
 ## [1.2.8] - 2026-12-22
 ### Fixed
 - Fixed "Clean Sidebar" and its sub-toggles (Hide Subscriptions, Hide Explore & Trending, Hide More From YouTube) emptying the sidebar or doing nothing after YouTube's sidebar restructure (#53): guide entries are now hidden individually by href/group instead of whole sidebar sections, the merged guide section is never hidden as a whole, and visibility is re-derived after YouTube re-stamps guide contents so the toggles apply reliably after drawer toggles and page navigations.
